@@ -41,11 +41,10 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   const animal = ANIMALS[run % ANIMALS.length];
   const environment = ENVIRONMENTS[run % ENVIRONMENTS.length];
 
-  const { world, stats, columns, bird, far, near } = useGameLoop({
+  const { world, stats, columns, bird, birdFrame, far, near } = useGameLoop({
     dispatch: store.dispatch,
     autopilot,
     stress,
-    wingPivot: animal.pivot,
     scenery: environment.placements,
   });
   const gesture = useFlapGesture(world);
@@ -60,6 +59,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
             columns={columns}
             birdSprites={animal.sprites}
             bird={bird}
+            birdFrame={birdFrame}
             far={far}
             near={near}
           />

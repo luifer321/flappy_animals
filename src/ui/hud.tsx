@@ -7,7 +7,7 @@ import type { GameStore, HudState } from '@/game/game-store';
 import { fitWorld } from '@/game/rendering/layout';
 
 function message({ phase, score }: HudState): string | null {
-  if (phase === 'ready') return 'Tap to flap';
+  if (phase === 'ready') return 'Tap to jump';
   if (phase === 'paused') return 'Paused. Tap to resume';
   if (phase === 'gameOver') return `Game over\nScore ${score}\nTap to restart`;
   return null;

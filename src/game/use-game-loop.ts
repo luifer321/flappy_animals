@@ -10,7 +10,7 @@ import { PERF_BUILD, PERF_SEED, STRESS_SPRITE_COUNT } from './perf/flags';
 import { createFrameStats, recordFrame } from './perf/frame-stats';
 import { LAYER_COPIES, type Environment } from './rendering/environment';
 import { writeBackground } from './rendering/write-background';
-import { COLUMN_SPRITES, writeSprites } from './rendering/write-sprites';
+import { COLUMN_SPRITES, writeSprites, type BirdFrame } from './rendering/write-sprites';
 import { writeStress } from './rendering/write-stress';
 import { advanceWorld, interpolationAlpha } from './simulation/advance';
 import type { GameEvent, World } from './simulation/types';
@@ -38,17 +38,23 @@ type Options = {
   dispatch: (event: GameEvent) => void;
   autopilot: boolean;
   stress: boolean;
-  wingPivot: { x: number; y: number };
   scenery: Environment['placements'];
 };
 
 /** Runs the simulation on the UI thread and fills the sprite buffers. */
-export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }: Options) {
+export function useGameLoop({ dispatch, autopilot, stress, scenery }: Options) {
   const [initial] = useState(() => ({
     world: createWorld(PERF_BUILD ? PERF_SEED : Date.now()),
     stats: createFrameStats(),
     columns: hiddenTransforms(COLUMN_SPRITES + (stress ? STRESS_SPRITE_COUNT : 0)),
-    bird: hiddenTransforms(2),
+    bird: hiddenTransforms(4),
+    birdFrame: [
+      { translateX: -10000 },
+      { translateY: -10000 },
+      { rotate: 0 },
+      { scaleX: 1 },
+      { scaleY: 1 },
+    ] as BirdFrame,
     far: hiddenTransforms(LAYER_COPIES),
     near: hiddenTransforms(LAYER_COPIES),
   }));
@@ -56,6 +62,7 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }:
   const stats = useSharedValue(initial.stats);
   const columns = useSharedValue(initial.columns);
   const bird = useSharedValue(initial.bird);
+  const birdFrame = useSharedValue(initial.birdFrame);
   const far = useSharedValue(initial.far);
   const near = useSharedValue(initial.near);
   /** World units scrolled; only the background uses it. */
@@ -67,11 +74,6 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }:
     autopilotOn.set(autopilot);
   }, [autopilot, autopilotOn]);
 
-  const pivot = useSharedValue(wingPivot);
-  useEffect(() => {
-    pivot.set(wingPivot);
-  }, [pivot, wingPivot]);
-
   const placements = useSharedValue(scenery);
   useEffect(() => {
     placements.set(scenery);
@@ -80,15 +82,17 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }:
   const draw = useCallback(
     (current: World) => {
       'worklet';
-      writeSprites(current, columns.get(), bird.get(), pivot.get(), interpolationAlpha(current));
+      const alpha = interpolationAlpha(current);
+      writeSprites(current, columns.get(), bird.get(), birdFrame.get(), alpha);
       if (stress) writeStress(columns.get(), OBSTACLES.poolSize * 2, stressSeconds.get());
       writeBackground(far.get(), near.get(), placements.get(), distance.get());
       columns.modify(unchanged, true);
       bird.modify(unchanged, true);
+      birdFrame.modify(unchanged, true);
       far.modify(unchanged, true);
       near.modify(unchanged, true);
     },
-    [bird, columns, distance, far, near, pivot, placements, stress, stressSeconds]
+    [bird, birdFrame, columns, distance, far, near, placements, stress, stressSeconds]
   );
 
   const onFrame = useCallback(
@@ -140,5 +144,5 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }:
     return () => subscription.remove();
   }, [dispatch, draw, frameCallback, world]);
 
-  return { world, stats, columns, bird, far, near };
+  return { world, stats, columns, bird, birdFrame, far, near };
 }

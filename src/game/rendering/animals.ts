@@ -9,13 +9,10 @@ export const ANIMAL_SCALE = atlas.cellWorld / atlas.cell;
 /** Distance from the bird's position to the edge of its sprite, in world units. */
 export const ANIMAL_HALF_SIZE = atlas.cellWorld / 2;
 
-export const ANIMALS = atlas.animals.map(({ name, body, wing, pivot }) => ({
+const rect = ({ x, y }: { x: number; y: number }) => Skia.XYWHRect(x, y, atlas.cell, atlas.cell);
+
+export const ANIMALS = atlas.animals.map(({ name, poses }) => ({
   name,
-  /** Draw order: the wing goes on top of the body. */
-  sprites: [
-    Skia.XYWHRect(body.x, body.y, atlas.cell, atlas.cell),
-    Skia.XYWHRect(wing.x, wing.y, atlas.cell, atlas.cell),
-  ],
-  /** Wing rotation centre, in atlas pixels from the top left of the sprite. */
-  pivot,
+  /** In the order of POSE. */
+  sprites: [rect(poses.ready), rect(poses.leap), rect(poses.drop), rect(poses.rest)],
 }));

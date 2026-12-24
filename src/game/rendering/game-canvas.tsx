@@ -15,6 +15,7 @@ import type { SharedValue } from 'react-native-reanimated';
 
 import { WORLD } from '../config';
 import { fitWorld } from './layout';
+import type { BirdFrame } from './write-sprites';
 import type { Environment } from './environment';
 
 const SAMPLING = { filter: FilterMode.Linear };
@@ -28,6 +29,7 @@ type Props = {
   columns: SharedValue<SkRSXform[]>;
   birdSprites: SkRect[];
   bird: SharedValue<SkRSXform[]>;
+  birdFrame: SharedValue<BirdFrame>;
   far: SharedValue<SkRSXform[]>;
   near: SharedValue<SkRSXform[]>;
 };
@@ -39,6 +41,7 @@ export const GameCanvas = memo(function GameCanvas({
   columns,
   birdSprites,
   bird,
+  birdFrame,
   far,
   near,
 }: Props) {
@@ -78,7 +81,9 @@ export const GameCanvas = memo(function GameCanvas({
             sampling={SAMPLING}
           />
           <Rect x={0} y={WORLD.groundY} width={WORLD.width} height={1000} color={environment.ground} />
-          <Atlas image={animals} sprites={birdSprites} transforms={bird} sampling={SAMPLING} />
+          <Group transform={birdFrame}>
+            <Atlas image={animals} sprites={birdSprites} transforms={bird} sampling={SAMPLING} />
+          </Group>
         </Group>
       </Group>
     </Canvas>

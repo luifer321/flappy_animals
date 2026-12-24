@@ -14,7 +14,9 @@
     "meadow_post_v1": "A 2D mobile game obstacle in the same art style as the reference image: same dark navy outline #16324F, same flat shading, matte finish. Do not draw the chick. One single straight vertical bamboo post filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #2A9D8F with a few simple evenly spaced joints and a wider rounded cap in #1F776D at the top end. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no leaves, no ground, no text.",
     "frosty_far_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: far distant snowy mountains with soft rounded peaks, one flat very pale icy blue colour #E3E9FB with very soft shading, low contrast, no outlines. Shapes fill the lower half of the canvas, the upper half fully transparent. The height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no trees, no characters, no text.",
     "frosty_near_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: nearer rounded snow drifts with a few simple rounded pine trees, flat soft blue #A9BCE6 with one soft shadow tone, low contrast, no outlines. Shapes fill the lower third of the canvas, everything above is fully transparent. The ground height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no characters, no text.",
-    "frosty_post_v1": "A 2D mobile game obstacle in exactly the same art style, framing and proportions as the reference post: same dark navy outline #16324F, same flat shading, matte finish. Replace the bamboo with ice. One single straight vertical ice pillar filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #5E8FD6 with a few simple angled ice facets and a wider rounded cap in #3D6BB3 at the top end, with a little white snow on the cap. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no ground, no text."
+    "frosty_post_v1": "A 2D mobile game obstacle in exactly the same art style, framing and proportions as the reference post: same dark navy outline #16324F, same flat shading, matte finish. Replace the bamboo with ice. One single straight vertical ice pillar filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #5E8FD6 with a few simple angled ice facets and a wider rounded cap in #3D6BB3 at the top end, with a little white snow on the cap. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no ground, no text.",
+    "character_poses_concept_v1": "Character pose concept sheet: fox redesigned without wing (ready, leap, drop), chick and penguin in the leap pose. Full prompt in the Higgsfield job.",
+    "bird_poses_concept_v1": "Chick and penguin, leap and drop poses on a two by two sheet. Full prompt in the Higgsfield job."
   },
   "assets": [
     {
@@ -65,7 +67,7 @@
       "jobId": "2425d52e-efd9-4dc9-af3f-2a39f5613113",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_chick_wing.png",
@@ -83,7 +85,7 @@
       "jobId": "ba4b6bab-4fc2-4c16-9d0c-2e23a70909ba",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_penguin_v1.png",
@@ -119,7 +121,7 @@
       "jobId": "7f8cd2ce-658e-4f9f-9295-663b7cbad552",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved master"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_penguin_body.png",
@@ -137,7 +139,7 @@
       "jobId": "6cf94f4a-4f7a-486a-938a-8be5a5d7deb9",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_penguin_wing.png",
@@ -155,7 +157,7 @@
       "jobId": "52dbf6b7-52a7-4366-b262-f01557155c4f",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_fox_body.png",
@@ -173,7 +175,7 @@
       "jobId": "5190b25c-b2ad-4fbb-82de-e44f5418dfe6",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/animal_fox_wing.png",
@@ -191,7 +193,7 @@
       "jobId": "4592e043-c68a-4e99-b189-acaa1c1bc51c",
       "date": "2026-12-23",
       "credits": 0.5,
-      "status": "approved part"
+      "status": "superseded by the pose art"
     },
     {
       "file": "raw/meadow_far.png",
@@ -292,6 +294,46 @@
       "date": "2026-12-24",
       "credits": 0.5,
       "status": "approved"
+    },
+    {
+      "file": "concepts/character_poses_v1.png",
+      "prompt": "character_poses_concept_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076",
+        "fd83808e-257b-44ed-a2a1-b41f4db1b847",
+        "7f8cd2ce-658e-4f9f-9295-663b7cbad552"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "3:2",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "8d70c2e1-763b-4d06-bcea-19b0e20a1914",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved, used in game"
+    },
+    {
+      "file": "concepts/bird_poses_v1.png",
+      "prompt": "bird_poses_concept_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076",
+        "fd83808e-257b-44ed-a2a1-b41f4db1b847",
+        "8d70c2e1-763b-4d06-bcea-19b0e20a1914"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "58949d77-a798-46b9-88e9-e0996228f917",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved, used in game"
     }
   ]
 }

@@ -4,7 +4,16 @@ import { BIRD, OBSTACLES } from '../config';
 import type { World } from '../simulation/types';
 import { ANIMAL_HALF_SIZE, ANIMAL_SCALE } from './animals';
 import { COLUMN_OVERHANG, COLUMN_SCALE } from './environment';
-import { wingAngle } from './wing';
+import { poseFor } from './pose';
+
+/** Places the bird's sprite: moved, turned and stretched as one. */
+export type BirdFrame = [
+  { translateX: number },
+  { translateY: number },
+  { rotate: number },
+  { scaleX: number },
+  { scaleY: number },
+];
 
 /** Obstacle slot i owns transforms 2i (top column) and 2i + 1 (bottom column). */
 export const COLUMN_SPRITES = OBSTACLES.poolSize * 2;
@@ -22,7 +31,7 @@ export function writeSprites(
   world: World,
   columns: SkRSXform[],
   bird: SkRSXform[],
-  pivot: { x: number; y: number },
+  frame: BirdFrame,
   alpha: number
 ): void {
   'worklet';
@@ -41,18 +50,19 @@ export function writeSprites(
   }
 
   const y = world.prevBirdY + (world.birdY - world.prevBirdY) * alpha;
-  const left = BIRD.x - ANIMAL_HALF_SIZE;
-  const top = y - ANIMAL_HALF_SIZE;
-  bird[0].set(ANIMAL_SCALE, 0, left, top);
+  const pose = poseFor(world.phase, world.phaseTime, world.birdVelocity);
 
-  // Rotate the wing about its pivot: the pivot itself must not move.
-  const angle = wingAngle(world.phase, world.phaseTime, world.birdVelocity);
-  const cos = ANIMAL_SCALE * Math.cos(angle);
-  const sin = ANIMAL_SCALE * Math.sin(angle);
-  bird[1].set(
-    cos,
-    sin,
-    left + pivot.x * ANIMAL_SCALE - (cos * pivot.x - sin * pivot.y),
-    top + pivot.y * ANIMAL_SCALE - (sin * pivot.x + cos * pivot.y)
-  );
+  // One sprite per pose; only the current one is on screen.
+  for (let i = 0; i < bird.length; i++) {
+    if (i === pose.sprite) {
+      bird[i].set(ANIMAL_SCALE, 0, -ANIMAL_HALF_SIZE, -ANIMAL_HALF_SIZE);
+    } else {
+      hideSprite(bird[i]);
+    }
+  }
+  frame[0].translateX = BIRD.x;
+  frame[1].translateY = y + pose.offsetY;
+  frame[2].rotate = pose.angle;
+  frame[3].scaleX = pose.scaleX;
+  frame[4].scaleY = pose.scaleY;
 }

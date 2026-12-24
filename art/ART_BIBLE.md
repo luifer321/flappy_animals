@@ -1,9 +1,9 @@
 # Flappy Animals Art Bible
 
-**Status: approved on 23 December 2026 (Milestone 4, gate 1).** All three animals
-are generated and in the game (see `manifest.json`). Each batch needs a
-separate credit approval. Milestones 2 and 3, the
-Android test and the remaining Milestone 1 checks are postponed.
+**Status: approved on 23 December 2026 (Milestone 4, gate 1).** Revised on 24
+December 2026: animals jump with their legs instead of flapping wings, and are
+drawn as whole poses (see `manifest.json`). Each batch needs a separate credit
+approval.
 
 ## Look
 
@@ -12,11 +12,15 @@ highlight. Readable at a glance on a phone while moving.
 
 ## Animals
 
-| Animal | Role | Silhouette cue | Wing | Body | Belly or accent |
+| Animal | Role | Silhouette cue | Limbs in a jump | Body | Belly or accent |
 | --- | --- | --- | --- | --- | --- |
-| Pip, a chick | Master character, starter | Round, with a three-feather tuft | Short feathered wing | `#FFC93C` | `#FFF1B8`, beak `#F2792B` |
-| Waddle, a penguin | Unlock | Egg shape, pointed tail | Flipper | `#2F4B7C` | `#F7FAFF`, beak `#FF9F1C` |
-| Rusty, a fox | Unlock | Tall ears, big white-tipped tail | Small clip-on style wing | `#E8622C` | `#FFF4E6`, ears `#5B2A1E` |
+| Pip, a chick | Master character, starter | Round, with a three-feather tuft | Legs trail, wing swept back | `#FFC93C` | `#FFF1B8`, beak `#F2792B` |
+| Waddle, a penguin | Unlock | Egg shape, pointed tail | Belly-first, flippers swept back | `#2F4B7C` | `#F7FAFF`, beak `#FF9F1C` |
+| Rusty, a fox | Unlock | Tall ears, big white-tipped tail | Front paws and hind legs, no wing | `#E8622C` | `#FFF4E6`, ears `#5B2A1E` |
+
+Each animal keeps its own anatomy. No animal gets wings it would not have. A
+four-legged animal may have a separate head and a longer body than the birds.
+Paws are the body colour, without socks.
 
 ## Environments
 
@@ -36,28 +40,40 @@ outlines.
 - **Outline:** `#16324F` on characters, coins and obstacles. About 30 px on a
   1024 px master, the same weight everywhere.
 - **Shapes:** circles and soft rectangles. No sharp points under 20 px radius.
-- **Proportions:** head and body are one mass. The eye is about 22% of body
-  width. Feet are tiny or tucked.
+- **Proportions:** chubby and young. Birds are one round mass; four-legged
+  animals may have a distinct head. The eye stays large and white-ringed.
 - **Material:** matte, like painted vinyl. No fur or feather texture, no gloss.
-- **View:** strict side view, facing right, one eye and the near wing visible.
+- **View:** side view, facing right, one eye visible.
 
 ## Fit with the game
 
-- A 1024 px character canvas covers 48 by 48 world units.
-- The body is a circle about 680 px across, centred on the canvas. The game's
-  hitbox sits inside it, so ears, tails and wings never cause a hit.
-- Nothing comes closer than 82 px (8%) to the canvas edge.
+- Each atlas cell is 256 px and covers 60 by 60 world units.
+- The hitbox is a circle of radius 13 world units, on the chest. Tails, ears,
+  noses and feet may stick out of it.
+- Tilting or stretching the drawing never changes collisions.
 
-## Parts
+## Poses
 
-Each animal ships as `body` (without wing or eye), `wing`, `eye_open` and
-`eye_closed`. The body behind the wing is fully painted. Each animal records its
-own normalized anchors for wing pivot, eye, hat, glasses and scarf.
+Every animal supplies the same poses, and one shared animation
+(`src/game/rendering/pose.ts`) moves them all.
+
+| Pose | When | Art |
+| --- | --- | --- |
+| `ready` | Waiting to start, with a small bob | Relaxed, standing or crouching |
+| `leap` | Rising: nose up, stretched after a tap | Legs pushed back, body angled up |
+| `drop` | Falling: nose down | Legs or paws reaching forward and down |
+| `rest` | Landed, with a brief squash | Made from `drop` when packing |
+
+The penguin has no falling art: its `drop` is the leap tipped nose down. Each
+pose records the point that sits on the hitbox, in
+`scripts/art/pack-animals.py`.
 
 ## Export
 
-- sRGB PNG with transparency, 1024 px square masters.
-- Names like `animal_fox_wing.png`.
+- sRGB PNG with transparency. Single masters are 1024 px square. Pose sheets give
+  about 350 px per figure, which is enough for gameplay but would look soft if
+  shown large, for example on a selection screen.
+- Figures on one sheet share a scale.
 - Gameplay atlases (one for the animals, one per environment's obstacles) of at
   most 2048 px square with 4 px gutters. Backgrounds are separate files.
 
@@ -68,7 +84,7 @@ own normalized anchors for wing pivot, eye, hat, glasses and scarf.
 | Keep each silhouette recognisable when filled solid black | Rely on colour alone to tell animals apart |
 | Use the outline colour for the darkest lines | Use pure black |
 | Leave the background fully transparent | Add ground shadows, glows or scenery |
-| Keep one consistent eye style | Draw mouths or expressions that need extra frames |
+| Keep one consistent eye style | Draw flapping wings to explain a jump |
 | Keep accessories as separate files | Paint hats or scarves onto an animal |
 
 ## Review checklist
