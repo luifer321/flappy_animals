@@ -1,0 +1,30 @@
+{
+  "scale": 3,
+  "columnWidthWorld": 66,
+  "columnTop": {
+    "x": 4,
+    "y": 4,
+    "width": 198,
+    "height": 1920
+  },
+  "columnBottom": {
+    "x": 206,
+    "y": 4,
+    "width": 198,
+    "height": 1920
+  },
+  "stressDot": {
+    "x": 408,
+    "y": 4,
+    "width": 48,
+    "height": 48
+  },
+  "far": {
+    "width": 2048,
+    "height": 252
+  },
+  "near": {
+    "width": 2048,
+    "height": 205
+  }
+}

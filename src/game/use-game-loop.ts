@@ -4,10 +4,12 @@ import { AppState } from 'react-native';
 import { useFrameCallback, useSharedValue, type FrameInfo } from 'react-native-reanimated';
 import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 
-import { OBSTACLES } from './config';
+import { OBSTACLES, PHYSICS } from './config';
 import { autopilotShouldFlap } from './perf/autopilot';
 import { PERF_BUILD, PERF_SEED, STRESS_SPRITE_COUNT } from './perf/flags';
 import { createFrameStats, recordFrame } from './perf/frame-stats';
+import { LAYER_COPIES } from './rendering/meadow';
+import { writeBackground } from './rendering/write-background';
 import { COLUMN_SPRITES, writeSprites } from './rendering/write-sprites';
 import { writeStress } from './rendering/write-stress';
 import { advanceWorld, interpolationAlpha } from './simulation/advance';
@@ -46,11 +48,17 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options)
     stats: createFrameStats(),
     columns: hiddenTransforms(COLUMN_SPRITES + (stress ? STRESS_SPRITE_COUNT : 0)),
     bird: hiddenTransforms(2),
+    far: hiddenTransforms(LAYER_COPIES),
+    near: hiddenTransforms(LAYER_COPIES),
   }));
   const world = useSharedValue(initial.world);
   const stats = useSharedValue(initial.stats);
   const columns = useSharedValue(initial.columns);
   const bird = useSharedValue(initial.bird);
+  const far = useSharedValue(initial.far);
+  const near = useSharedValue(initial.near);
+  /** World units scrolled; only the background uses it. */
+  const distance = useSharedValue(0);
   const stressSeconds = useSharedValue(0);
   const autopilotOn = useSharedValue(autopilot);
 
@@ -68,10 +76,13 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options)
       'worklet';
       writeSprites(current, columns.get(), bird.get(), pivot.get(), interpolationAlpha(current));
       if (stress) writeStress(columns.get(), OBSTACLES.poolSize * 2, stressSeconds.get());
+      writeBackground(far.get(), near.get(), distance.get());
       columns.modify(unchanged, true);
       bird.modify(unchanged, true);
+      far.modify(unchanged, true);
+      near.modify(unchanged, true);
     },
-    [bird, columns, pivot, stress, stressSeconds]
+    [bird, columns, distance, far, near, pivot, stress, stressSeconds]
   );
 
   const onFrame = useCallback(
@@ -88,12 +99,17 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options)
       const startedAt = performance.now();
       if (autopilotOn.get() && autopilotShouldFlap(current)) queueFlap(current);
       advanceWorld(current, intervalMs / 1000);
+      // The scenery stands still once the run is over or paused.
+      if (current.phase === 'ready' || current.phase === 'playing') {
+        const seconds = Math.min(intervalMs / 1000, PHYSICS.maxFrameSeconds);
+        distance.set(distance.get() + seconds * OBSTACLES.scrollSpeed);
+      }
       if (stress) stressSeconds.set(stressSeconds.get() + intervalMs / 1000);
       draw(current);
       if (PERF_BUILD) recordFrame(stats.get(), intervalMs, performance.now() - startedAt);
       sendEvents(current, dispatch);
     },
-    [autopilotOn, dispatch, draw, stats, stress, stressSeconds, world]
+    [autopilotOn, dispatch, distance, draw, stats, stress, stressSeconds, world]
   );
 
   const frameCallback = useFrameCallback(onFrame);
@@ -118,5 +134,5 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options)
     return () => subscription.remove();
   }, [dispatch, draw, frameCallback, world]);
 
-  return { world, stats, columns, bird };
+  return { world, stats, columns, bird, far, near };
 }

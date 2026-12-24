@@ -58,8 +58,8 @@ own normalized anchors for wing pivot, eye, hat, glasses and scarf.
 
 - sRGB PNG with transparency, 1024 px square masters.
 - Names like `animal_fox_wing.png`.
-- One gameplay atlas of at most 2048 px square with 4 px gutters. Backgrounds
-  are separate files.
+- Gameplay atlases (one for the animals, one per environment's obstacles) of at
+  most 2048 px square with 4 px gutters. Backgrounds are separate files.
 
 ## Do and do not
 

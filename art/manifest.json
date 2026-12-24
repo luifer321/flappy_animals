@@ -8,7 +8,10 @@
     "penguin_body_edit_v1": "Edit this exact image. Remove only the flipper on the side of the penguin, including its outline and the shadow under it, and paint the body behind it as smooth continuous navy blue with the same flat shading. Keep everything else pixel for pixel identical: same size, same position on the canvas, same head, face, eye, beak, belly, tail, feet, outline weight and colours. Keep the background fully transparent.",
     "penguin_wing_edit_v1": "Using this exact image, output only the penguin's flipper and nothing else. Same size, same shape and same position on the canvas as in the original. Close the flipper shape with the same dark navy outline all the way around, fill it with the same navy blue and the same flat shading. Everything else, including the body, head, eye, beak and feet, must be removed, leaving a fully transparent background.",
     "fox_body_edit_v1": "Edit this exact image. Remove only the wing on the side of the fox, including its outline and the shadow under it, and paint the body behind it as smooth continuous orange with the same flat shading. Keep everything else pixel for pixel identical: same size, same position on the canvas, same head, ears, eye, muzzle, nose, belly, tail, feet, outline weight and colours. Keep the background fully transparent.",
-    "fox_wing_edit_v1": "Using this exact image, output only the fox's wing and nothing else. Same size, same shape and same position on the canvas as in the original. Close the wing shape with the same dark navy outline all the way around, fill it with the same orange and the same flat shading. Everything else, including the body, head, ears, eye, tail and feet, must be removed, leaving a fully transparent background."
+    "fox_wing_edit_v1": "Using this exact image, output only the fox's wing and nothing else. Same size, same shape and same position on the canvas as in the original. Close the wing shape with the same dark navy outline all the way around, fill it with the same orange and the same flat shading. Everything else, including the body, head, ears, eye, tail and feet, must be removed, leaving a fully transparent background.",
+    "meadow_far_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: far distant rolling hills, one flat pale green colour #BFE3C0 with very soft shading, low contrast, no outlines. Gentle rounded shapes filling the lower half of the canvas, the upper half fully transparent. The hill height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no trees, no characters, no text.",
+    "meadow_near_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: nearer rounded hills with a few simple round bushes, flat green #7CC27A with one soft shadow tone, low contrast, no outlines. Shapes fill the lower third of the canvas, everything above is fully transparent. The ground height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no characters, no text.",
+    "meadow_post_v1": "A 2D mobile game obstacle in the same art style as the reference image: same dark navy outline #16324F, same flat shading, matte finish. Do not draw the chick. One single straight vertical bamboo post filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #2A9D8F with a few simple evenly spaced joints and a wider rounded cap in #1F776D at the top end. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no leaves, no ground, no text."
   },
   "assets": [
     {
@@ -186,6 +189,56 @@
       "date": "2026-12-23",
       "credits": 0.5,
       "status": "approved part"
+    },
+    {
+      "file": "raw/meadow_far.png",
+      "prompt": "meadow_far_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "4:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "066efa5a-edd7-4daf-830c-cf54f02046bc",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
+    },
+    {
+      "file": "raw/meadow_near.png",
+      "prompt": "meadow_near_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "4:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "c5b6e635-57c9-4e9e-bbaa-dd00375e5352",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
+    },
+    {
+      "file": "raw/meadow_post.png",
+      "prompt": "meadow_post_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:8",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "1fae13dc-cc5a-4be0-b691-583eb2c094f5",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
     }
   ]
 }

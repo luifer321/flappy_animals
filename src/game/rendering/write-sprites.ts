@@ -3,10 +3,8 @@ import type { SkRSXform } from '@shopify/react-native-skia';
 import { BIRD, OBSTACLES } from '../config';
 import type { World } from '../simulation/types';
 import { ANIMAL_HALF_SIZE, ANIMAL_SCALE } from './animals';
-import { TEXTURE_SCALE } from './sprite-sheet';
+import { COLUMN_OVERHANG, COLUMN_SCALE } from './meadow';
 import { wingAngle } from './wing';
-
-const SPRITE_SCALE = 1 / TEXTURE_SCALE;
 
 /** Obstacle slot i owns transforms 2i (top column) and 2i + 1 (bottom column). */
 export const COLUMN_SPRITES = OBSTACLES.poolSize * 2;
@@ -37,9 +35,9 @@ export function writeSprites(
       hideSprite(bottom);
       continue;
     }
-    const x = obstacle.prevX + (obstacle.x - obstacle.prevX) * alpha;
-    top.set(SPRITE_SCALE, 0, x, obstacle.gapTop - OBSTACLES.spriteHeight);
-    bottom.set(SPRITE_SCALE, 0, x, obstacle.gapTop + OBSTACLES.gapHeight);
+    const x = obstacle.prevX + (obstacle.x - obstacle.prevX) * alpha - COLUMN_OVERHANG;
+    top.set(COLUMN_SCALE, 0, x, obstacle.gapTop - OBSTACLES.spriteHeight);
+    bottom.set(COLUMN_SCALE, 0, x, obstacle.gapTop + OBSTACLES.gapHeight);
   }
 
   const y = world.prevBirdY + (world.birdY - world.prevBirdY) * alpha;

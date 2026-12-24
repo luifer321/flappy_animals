@@ -10,7 +10,7 @@ import { PERF_BUILD, STRESS_SPRITE_COUNT } from './perf/flags';
 import { PerfPanel } from './perf/perf-panel';
 import { ANIMALS } from './rendering/animals';
 import { GameCanvas } from './rendering/game-canvas';
-import { createSpriteSheet } from './rendering/sprite-sheet';
+import { COLUMN_BOTTOM, COLUMN_TOP, STRESS_DOT } from './rendering/meadow';
 import { COLUMN_SPRITES } from './rendering/write-sprites';
 import { useGameLoop } from './use-game-loop';
 
@@ -23,12 +23,9 @@ type Props = {
 
 function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   const [store] = useState(createGameStore);
-  const [sheet] = useState(createSpriteSheet);
   const [columnSprites] = useState(() => [
-    ...Array.from({ length: COLUMN_SPRITES }, (_, i) =>
-      i % 2 === 0 ? sheet.columnTop : sheet.columnBottom
-    ),
-    ...Array.from({ length: stress ? STRESS_SPRITE_COUNT : 0 }, () => sheet.stressDot),
+    ...Array.from({ length: COLUMN_SPRITES }, (_, i) => (i % 2 === 0 ? COLUMN_TOP : COLUMN_BOTTOM)),
+    ...Array.from({ length: stress ? STRESS_SPRITE_COUNT : 0 }, () => STRESS_DOT),
   ]);
   // Preview until the selection screen exists: each restart shows the next animal.
   const [run, setRun] = useState(0);
@@ -42,7 +39,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   }, [store]);
   const animal = ANIMALS[run % ANIMALS.length];
 
-  const { world, stats, columns, bird } = useGameLoop({
+  const { world, stats, columns, bird, far, near } = useGameLoop({
     dispatch: store.dispatch,
     autopilot,
     stress,
@@ -55,11 +52,12 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
       <GestureDetector gesture={gesture}>
         <View style={styles.fill} collapsable={false}>
           <GameCanvas
-            sheet={sheet}
             columnSprites={columnSprites}
             columns={columns}
             birdSprites={animal.sprites}
             bird={bird}
+            far={far}
+            near={near}
           />
         </View>
       </GestureDetector>
