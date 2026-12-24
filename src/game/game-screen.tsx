@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
@@ -8,6 +8,7 @@ import { createGameStore } from './game-store';
 import { useFlapGesture } from './input/use-flap-gesture';
 import { PERF_BUILD, STRESS_SPRITE_COUNT } from './perf/flags';
 import { PerfPanel } from './perf/perf-panel';
+import { ANIMALS } from './rendering/animals';
 import { GameCanvas } from './rendering/game-canvas';
 import { createSpriteSheet } from './rendering/sprite-sheet';
 import { COLUMN_SPRITES } from './rendering/write-sprites';
@@ -29,10 +30,23 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
     ),
     ...Array.from({ length: stress ? STRESS_SPRITE_COUNT : 0 }, () => sheet.stressDot),
   ]);
+  // Preview until the selection screen exists: each restart shows the next animal.
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    let phase = store.getSnapshot().phase;
+    return store.subscribe(() => {
+      const next = store.getSnapshot().phase;
+      if (next === 'ready' && phase !== 'ready') setRun((count) => count + 1);
+      phase = next;
+    });
+  }, [store]);
+  const animal = ANIMALS[run % ANIMALS.length];
+
   const { world, stats, columns, bird } = useGameLoop({
     dispatch: store.dispatch,
     autopilot,
     stress,
+    wingPivot: animal.pivot,
   });
   const gesture = useFlapGesture(world);
 
@@ -40,7 +54,13 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
     <View style={styles.fill}>
       <GestureDetector gesture={gesture}>
         <View style={styles.fill} collapsable={false}>
-          <GameCanvas sheet={sheet} columnSprites={columnSprites} columns={columns} bird={bird} />
+          <GameCanvas
+            sheet={sheet}
+            columnSprites={columnSprites}
+            columns={columns}
+            birdSprites={animal.sprites}
+            bird={bird}
+          />
         </View>
       </GestureDetector>
       <Hud store={store} />

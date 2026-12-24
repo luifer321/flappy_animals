@@ -2,7 +2,9 @@ import type { SkRSXform } from '@shopify/react-native-skia';
 
 import { BIRD, OBSTACLES } from '../config';
 import type { World } from '../simulation/types';
+import { ANIMAL_HALF_SIZE, ANIMAL_SCALE } from './animals';
 import { TEXTURE_SCALE } from './sprite-sheet';
+import { wingAngle } from './wing';
 
 const SPRITE_SCALE = 1 / TEXTURE_SCALE;
 
@@ -22,6 +24,7 @@ export function writeSprites(
   world: World,
   columns: SkRSXform[],
   bird: SkRSXform[],
+  pivot: { x: number; y: number },
   alpha: number
 ): void {
   'worklet';
@@ -40,5 +43,18 @@ export function writeSprites(
   }
 
   const y = world.prevBirdY + (world.birdY - world.prevBirdY) * alpha;
-  bird[0].set(SPRITE_SCALE, 0, BIRD.x - BIRD.radius, y - BIRD.radius);
+  const left = BIRD.x - ANIMAL_HALF_SIZE;
+  const top = y - ANIMAL_HALF_SIZE;
+  bird[0].set(ANIMAL_SCALE, 0, left, top);
+
+  // Rotate the wing about its pivot: the pivot itself must not move.
+  const angle = wingAngle(world.phase, world.phaseTime, world.birdVelocity);
+  const cos = ANIMAL_SCALE * Math.cos(angle);
+  const sin = ANIMAL_SCALE * Math.sin(angle);
+  bird[1].set(
+    cos,
+    sin,
+    left + pivot.x * ANIMAL_SCALE - (cos * pivot.x - sin * pivot.y),
+    top + pivot.y * ANIMAL_SCALE - (sin * pivot.x + cos * pivot.y)
+  );
 }

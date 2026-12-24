@@ -1,0 +1,191 @@
+{
+  "prompts": {
+    "chick_master_v1": "A single 2D mobile game character: Pip, a chubby baby chick, strict side view facing right. Head and body are one round mass, centred, filling about two thirds of the canvas. One large eye about 22 percent of body width. A tuft of three short feathers on top. One short rounded wing on the near side, clearly separate in shape from the body. Small orange beak. Tiny tucked feet. Body colour #FFC93C, belly #FFF1B8, beak #F2792B. Thick even outline in dark navy #16324F, about 30 px. Flat colour with one soft shadow tone on the lower right and one small highlight on the upper left, light from the top left at 45 degrees. Matte painted vinyl toy look, rounded shapes, no sharp points, no feather texture, no gloss. Fully transparent background, no ground shadow, no glow, no scenery, no text. At least 8 percent empty margin on every side.",
+    "chick_body_edit_v1": "Edit this exact image. Remove only the wing on the side of the chick, including its outline and the shadow under it, and paint the body behind it as smooth continuous yellow with the same flat shading. Keep everything else pixel for pixel identical: same size, same position on the canvas, same head, tuft, eye, beak, belly, tail, feet, outline weight and colours. Keep the background fully transparent.",
+    "chick_wing_edit_v1": "Using this exact image, output only the chick's wing and nothing else. Same size, same shape and same position on the canvas as in the original. Close the wing shape with the same dark navy outline all the way around, fill it with the same yellow and the same flat shading. Everything else, including the body, head, eye, beak and feet, must be removed, leaving a fully transparent background.",
+    "penguin_master_v1": "A new 2D mobile game character in exactly the same art style as the reference chick: same outline weight and colour, same flat shading, same highlight, same eye style and size, same matte finish. Do not draw the chick. The character is Waddle, a chubby baby penguin, strict side view facing right. Egg-shaped body and head as one mass, centred, filling about two thirds of the canvas, with a short pointed but rounded tail. One large eye about 22 percent of body width. One short flipper on the near side, clearly separate in shape from the body. Small orange beak #FF9F1C. Tiny tucked orange feet. Body colour #2F4B7C, face and belly #F7FAFF. Thick even outline in dark navy #16324F. One soft shadow tone on the lower right and one small highlight on the upper left, light from the top left. Fully transparent background, no ground shadow, no glow, no scenery, no text. At least 8 percent empty margin on every side.",
+    "fox_master_v1": "A new 2D mobile game character in exactly the same art style as the reference chick: same outline weight and colour, same flat shading, same highlight, same eye style and size, same matte finish. Do not draw the chick. The character is Rusty, a chubby baby fox, strict side view facing right. Head and body are one round mass, centred, filling about two thirds of the canvas. Two tall ears with rounded tips, inner ears #5B2A1E. A big fluffy rounded tail with a white tip. One large eye about 22 percent of body width. A small clip-on toy wing on the near side, clearly separate in shape from the body. Tiny tucked feet. Body colour #E8622C, muzzle, belly and tail tip #FFF4E6. Thick even outline in dark navy #16324F. One soft shadow tone on the lower right and one small highlight on the upper left, light from the top left. No fur texture, no sharp points. Fully transparent background, no ground shadow, no glow, no scenery, no text. At least 8 percent empty margin on every side.",
+    "penguin_body_edit_v1": "Edit this exact image. Remove only the flipper on the side of the penguin, including its outline and the shadow under it, and paint the body behind it as smooth continuous navy blue with the same flat shading. Keep everything else pixel for pixel identical: same size, same position on the canvas, same head, face, eye, beak, belly, tail, feet, outline weight and colours. Keep the background fully transparent.",
+    "penguin_wing_edit_v1": "Using this exact image, output only the penguin's flipper and nothing else. Same size, same shape and same position on the canvas as in the original. Close the flipper shape with the same dark navy outline all the way around, fill it with the same navy blue and the same flat shading. Everything else, including the body, head, eye, beak and feet, must be removed, leaving a fully transparent background.",
+    "fox_body_edit_v1": "Edit this exact image. Remove only the wing on the side of the fox, including its outline and the shadow under it, and paint the body behind it as smooth continuous orange with the same flat shading. Keep everything else pixel for pixel identical: same size, same position on the canvas, same head, ears, eye, muzzle, nose, belly, tail, feet, outline weight and colours. Keep the background fully transparent.",
+    "fox_wing_edit_v1": "Using this exact image, output only the fox's wing and nothing else. Same size, same shape and same position on the canvas as in the original. Close the wing shape with the same dark navy outline all the way around, fill it with the same orange and the same flat shading. Everything else, including the body, head, ears, eye, tail and feet, must be removed, leaving a fully transparent background."
+  },
+  "assets": [
+    {
+      "file": "raw/animal_chick_v1.png",
+      "prompt": "chick_master_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "bb028bdd-1677-4367-b6e2-aa3211e28076",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved master"
+    },
+    {
+      "file": "raw/animal_chick_v2.png",
+      "prompt": "chick_master_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "4fac370b-1ddf-412f-8ecc-a0b9bd83d5d8",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "not selected"
+    },
+    {
+      "file": "raw/animal_chick_body.png",
+      "prompt": "chick_body_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "2425d52e-efd9-4dc9-af3f-2a39f5613113",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    },
+    {
+      "file": "raw/animal_chick_wing.png",
+      "prompt": "chick_wing_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "ba4b6bab-4fc2-4c16-9d0c-2e23a70909ba",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    },
+    {
+      "file": "raw/animal_penguin_v1.png",
+      "prompt": "penguin_master_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "fd83808e-257b-44ed-a2a1-b41f4db1b847",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved master"
+    },
+    {
+      "file": "raw/animal_fox_v1.png",
+      "prompt": "fox_master_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "bb028bdd-1677-4367-b6e2-aa3211e28076"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "7f8cd2ce-658e-4f9f-9295-663b7cbad552",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved master"
+    },
+    {
+      "file": "raw/animal_penguin_body.png",
+      "prompt": "penguin_body_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "fd83808e-257b-44ed-a2a1-b41f4db1b847"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "6cf94f4a-4f7a-486a-938a-8be5a5d7deb9",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    },
+    {
+      "file": "raw/animal_penguin_wing.png",
+      "prompt": "penguin_wing_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "fd83808e-257b-44ed-a2a1-b41f4db1b847"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "52dbf6b7-52a7-4366-b262-f01557155c4f",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    },
+    {
+      "file": "raw/animal_fox_body.png",
+      "prompt": "fox_body_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "7f8cd2ce-658e-4f9f-9295-663b7cbad552"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "5190b25c-b2ad-4fbb-82de-e44f5418dfe6",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    },
+    {
+      "file": "raw/animal_fox_wing.png",
+      "prompt": "fox_wing_edit_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "7f8cd2ce-658e-4f9f-9295-663b7cbad552"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "4592e043-c68a-4e99-b189-acaa1c1bc51c",
+      "date": "2026-12-23",
+      "credits": 0.5,
+      "status": "approved part"
+    }
+  ]
+}

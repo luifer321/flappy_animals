@@ -36,15 +36,16 @@ type Options = {
   dispatch: (event: GameEvent) => void;
   autopilot: boolean;
   stress: boolean;
+  wingPivot: { x: number; y: number };
 };
 
 /** Runs the simulation on the UI thread and fills the sprite buffers. */
-export function useGameLoop({ dispatch, autopilot, stress }: Options) {
+export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options) {
   const [initial] = useState(() => ({
     world: createWorld(PERF_BUILD ? PERF_SEED : Date.now()),
     stats: createFrameStats(),
     columns: hiddenTransforms(COLUMN_SPRITES + (stress ? STRESS_SPRITE_COUNT : 0)),
-    bird: hiddenTransforms(1),
+    bird: hiddenTransforms(2),
   }));
   const world = useSharedValue(initial.world);
   const stats = useSharedValue(initial.stats);
@@ -57,15 +58,20 @@ export function useGameLoop({ dispatch, autopilot, stress }: Options) {
     autopilotOn.set(autopilot);
   }, [autopilot, autopilotOn]);
 
+  const pivot = useSharedValue(wingPivot);
+  useEffect(() => {
+    pivot.set(wingPivot);
+  }, [pivot, wingPivot]);
+
   const draw = useCallback(
     (current: World) => {
       'worklet';
-      writeSprites(current, columns.get(), bird.get(), interpolationAlpha(current));
+      writeSprites(current, columns.get(), bird.get(), pivot.get(), interpolationAlpha(current));
       if (stress) writeStress(columns.get(), OBSTACLES.poolSize * 2, stressSeconds.get());
       columns.modify(unchanged, true);
       bird.modify(unchanged, true);
     },
-    [bird, columns, stress, stressSeconds]
+    [bird, columns, pivot, stress, stressSeconds]
   );
 
   const onFrame = useCallback(

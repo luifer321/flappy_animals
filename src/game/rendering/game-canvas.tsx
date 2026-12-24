@@ -5,6 +5,7 @@ import {
   FilterMode,
   Group,
   Rect,
+  useImage,
   type SkRect,
   type SkRSXform,
 } from '@shopify/react-native-skia';
@@ -24,6 +25,7 @@ type Props = {
   sheet: SpriteSheet;
   columnSprites: SkRect[];
   columns: SharedValue<SkRSXform[]>;
+  birdSprites: SkRect[];
   bird: SharedValue<SkRSXform[]>;
 };
 
@@ -32,8 +34,10 @@ export const GameCanvas = memo(function GameCanvas({
   sheet,
   columnSprites,
   columns,
+  birdSprites,
   bird,
 }: Props) {
+  const animals = useImage(require('@/assets/game/animals.png'));
   const { width, height } = useWindowDimensions();
   const { scale, offsetX, offsetY } = fitWorld(width, height);
 
@@ -49,7 +53,7 @@ export const GameCanvas = memo(function GameCanvas({
             sampling={SAMPLING}
           />
           <Rect x={0} y={WORLD.groundY} width={WORLD.width} height={1000} color="#e9c46a" />
-          <Atlas image={sheet.image} sprites={[sheet.bird]} transforms={bird} sampling={SAMPLING} />
+          <Atlas image={animals} sprites={birdSprites} transforms={bird} sampling={SAMPLING} />
         </Group>
       </Group>
     </Canvas>

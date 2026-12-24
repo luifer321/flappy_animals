@@ -1,9 +1,10 @@
 # Milestone 1 performance check
 
-**Status: partly measured. Milestone 1 has not passed yet.** Run 1 and the memory
-check were done on 23 December 2026 with a Release build on the iPhone 13 Pro.
-Still to do: runs 2 and 3, the stress run, touch latency, and the background and
-resume cycles. Simulator and development builds do not count.
+**Status: partly measured.** Run 1 and the memory check passed on 23 December
+2026 with a Release build on the iPhone 13 Pro. The same day, the project owner
+chose to skip the rest and start Milestone 4: runs 2 and 3, the stress run, touch
+latency, and the background and resume cycles. Those are **not passed**, only
+skipped. Simulator and development builds do not count.
 
 ## Before you start
 

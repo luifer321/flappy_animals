@@ -1,8 +1,9 @@
 # Flappy Animals Art Bible
 
-**Status: approved on 23 December 2026 (Milestone 4, gate 1).** No art has been
-generated. The first image waits for the Milestone 1 checks and a separate credit
-approval. Milestones 2 and 3 and the Android test are postponed.
+**Status: approved on 23 December 2026 (Milestone 4, gate 1).** All three animals
+are generated and in the game (see `manifest.json`). Each batch needs a
+separate credit approval. Milestones 2 and 3, the
+Android test and the remaining Milestone 1 checks are postponed.
 
 ## Look
 
