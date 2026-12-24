@@ -1,0 +1,44 @@
+{
+  "scale": 3,
+  "columnWidthWorld": 66,
+  "themes": {
+    "meadow": {
+      "far": {
+        "width": 2048,
+        "height": 252
+      },
+      "near": {
+        "width": 2048,
+        "height": 205
+      }
+    },
+    "frosty": {
+      "far": {
+        "width": 2048,
+        "height": 269
+      },
+      "near": {
+        "width": 2048,
+        "height": 245
+      }
+    }
+  },
+  "columnTop": {
+    "x": 4,
+    "y": 4,
+    "width": 198,
+    "height": 1920
+  },
+  "columnBottom": {
+    "x": 206,
+    "y": 4,
+    "width": 198,
+    "height": 1920
+  },
+  "stressDot": {
+    "x": 408,
+    "y": 4,
+    "width": 48,
+    "height": 48
+  }
+}

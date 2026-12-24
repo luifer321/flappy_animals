@@ -2,7 +2,7 @@ import type { SkRSXform } from '@shopify/react-native-skia';
 
 import { WORLD } from '../config';
 import { STRESS_SPRITE_COUNT } from '../perf/flags';
-import { COLUMN_SCALE } from './meadow';
+import { COLUMN_SCALE } from './environment';
 
 /** Moves extra sprites around to load the renderer. Purely a function of time. */
 export function writeStress(transforms: SkRSXform[], offset: number, seconds: number): void {

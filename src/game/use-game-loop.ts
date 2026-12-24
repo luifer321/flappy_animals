@@ -8,7 +8,7 @@ import { OBSTACLES, PHYSICS } from './config';
 import { autopilotShouldFlap } from './perf/autopilot';
 import { PERF_BUILD, PERF_SEED, STRESS_SPRITE_COUNT } from './perf/flags';
 import { createFrameStats, recordFrame } from './perf/frame-stats';
-import { LAYER_COPIES } from './rendering/meadow';
+import { LAYER_COPIES, type Environment } from './rendering/environment';
 import { writeBackground } from './rendering/write-background';
 import { COLUMN_SPRITES, writeSprites } from './rendering/write-sprites';
 import { writeStress } from './rendering/write-stress';
@@ -39,10 +39,11 @@ type Options = {
   autopilot: boolean;
   stress: boolean;
   wingPivot: { x: number; y: number };
+  scenery: Environment['placements'];
 };
 
 /** Runs the simulation on the UI thread and fills the sprite buffers. */
-export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options) {
+export function useGameLoop({ dispatch, autopilot, stress, wingPivot, scenery }: Options) {
   const [initial] = useState(() => ({
     world: createWorld(PERF_BUILD ? PERF_SEED : Date.now()),
     stats: createFrameStats(),
@@ -71,18 +72,23 @@ export function useGameLoop({ dispatch, autopilot, stress, wingPivot }: Options)
     pivot.set(wingPivot);
   }, [pivot, wingPivot]);
 
+  const placements = useSharedValue(scenery);
+  useEffect(() => {
+    placements.set(scenery);
+  }, [placements, scenery]);
+
   const draw = useCallback(
     (current: World) => {
       'worklet';
       writeSprites(current, columns.get(), bird.get(), pivot.get(), interpolationAlpha(current));
       if (stress) writeStress(columns.get(), OBSTACLES.poolSize * 2, stressSeconds.get());
-      writeBackground(far.get(), near.get(), distance.get());
+      writeBackground(far.get(), near.get(), placements.get(), distance.get());
       columns.modify(unchanged, true);
       bird.modify(unchanged, true);
       far.modify(unchanged, true);
       near.modify(unchanged, true);
     },
-    [bird, columns, distance, far, near, pivot, stress, stressSeconds]
+    [bird, columns, distance, far, near, pivot, placements, stress, stressSeconds]
   );
 
   const onFrame = useCallback(

@@ -1,12 +1,8 @@
 import type { SkRSXform } from '@shopify/react-native-skia';
 
-import { FAR_LAYER, LAYER_COPIES, NEAR_LAYER } from './meadow';
+import { LAYER_COPIES, type Environment, type LayerPlacement } from './environment';
 
-function writeLayer(
-  transforms: SkRSXform[],
-  layer: { scale: number; width: number; y: number; speed: number },
-  distance: number
-): void {
+function writeLayer(transforms: SkRSXform[], layer: LayerPlacement, distance: number): void {
   'worklet';
   const shift = (distance * layer.speed) % layer.width;
   for (let i = 0; i < LAYER_COPIES; i++) {
@@ -15,8 +11,13 @@ function writeLayer(
 }
 
 /** Places the repeating hills for the distance travelled, in world units. */
-export function writeBackground(far: SkRSXform[], near: SkRSXform[], distance: number): void {
+export function writeBackground(
+  far: SkRSXform[],
+  near: SkRSXform[],
+  placements: Environment['placements'],
+  distance: number
+): void {
   'worklet';
-  writeLayer(far, FAR_LAYER, distance);
-  writeLayer(near, NEAR_LAYER, distance);
+  writeLayer(far, placements.far, distance);
+  writeLayer(near, placements.near, distance);
 }

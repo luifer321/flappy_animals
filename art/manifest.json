@@ -11,7 +11,10 @@
     "fox_wing_edit_v1": "Using this exact image, output only the fox's wing and nothing else. Same size, same shape and same position on the canvas as in the original. Close the wing shape with the same dark navy outline all the way around, fill it with the same orange and the same flat shading. Everything else, including the body, head, ears, eye, tail and feet, must be removed, leaving a fully transparent background.",
     "meadow_far_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: far distant rolling hills, one flat pale green colour #BFE3C0 with very soft shading, low contrast, no outlines. Gentle rounded shapes filling the lower half of the canvas, the upper half fully transparent. The hill height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no trees, no characters, no text.",
     "meadow_near_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: nearer rounded hills with a few simple round bushes, flat green #7CC27A with one soft shadow tone, low contrast, no outlines. Shapes fill the lower third of the canvas, everything above is fully transparent. The ground height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no characters, no text.",
-    "meadow_post_v1": "A 2D mobile game obstacle in the same art style as the reference image: same dark navy outline #16324F, same flat shading, matte finish. Do not draw the chick. One single straight vertical bamboo post filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #2A9D8F with a few simple evenly spaced joints and a wider rounded cap in #1F776D at the top end. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no leaves, no ground, no text."
+    "meadow_post_v1": "A 2D mobile game obstacle in the same art style as the reference image: same dark navy outline #16324F, same flat shading, matte finish. Do not draw the chick. One single straight vertical bamboo post filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #2A9D8F with a few simple evenly spaced joints and a wider rounded cap in #1F776D at the top end. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no leaves, no ground, no text.",
+    "frosty_far_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: far distant snowy mountains with soft rounded peaks, one flat very pale icy blue colour #E3E9FB with very soft shading, low contrast, no outlines. Shapes fill the lower half of the canvas, the upper half fully transparent. The height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no trees, no characters, no text.",
+    "frosty_near_v1": "A wide horizontal background strip for a 2D side-scrolling mobile game: nearer rounded snow drifts with a few simple rounded pine trees, flat soft blue #A9BCE6 with one soft shadow tone, low contrast, no outlines. Shapes fill the lower third of the canvas, everything above is fully transparent. The ground height at the left edge equals the height at the right edge so the strip can repeat seamlessly. No sky, no characters, no text.",
+    "frosty_post_v1": "A 2D mobile game obstacle in exactly the same art style, framing and proportions as the reference post: same dark navy outline #16324F, same flat shading, matte finish. Replace the bamboo with ice. One single straight vertical ice pillar filling the whole height of the canvas, same width from top to bottom, strict front view. Colour #5E8FD6 with a few simple angled ice facets and a wider rounded cap in #3D6BB3 at the top end, with a little white snow on the cap. The bottom end is cut flat at the canvas edge. One soft shadow tone on the right and one highlight on the left. Fully transparent background, no ground, no text."
   },
   "assets": [
     {
@@ -236,6 +239,56 @@
         "output_format": "png"
       },
       "jobId": "1fae13dc-cc5a-4be0-b691-583eb2c094f5",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
+    },
+    {
+      "file": "raw/frosty_far.png",
+      "prompt": "frosty_far_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "4:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "4596f8c1-8509-4156-97d2-8938e0d70ab3",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
+    },
+    {
+      "file": "raw/frosty_near.png",
+      "prompt": "frosty_near_v1",
+      "model": "nano_banana_3",
+      "references": [],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "4:1",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "843c0704-822f-4549-b776-70df31a4f4fb",
+      "date": "2026-12-24",
+      "credits": 0.5,
+      "status": "approved"
+    },
+    {
+      "file": "raw/frosty_post.png",
+      "prompt": "frosty_post_v1",
+      "model": "nano_banana_3",
+      "references": [
+        "1fae13dc-cc5a-4be0-b691-583eb2c094f5"
+      ],
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "1:8",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "jobId": "e0b6e221-a275-4b4a-b02e-091447387020",
       "date": "2026-12-24",
       "credits": 0.5,
       "status": "approved"

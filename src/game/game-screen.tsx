@@ -10,7 +10,7 @@ import { PERF_BUILD, STRESS_SPRITE_COUNT } from './perf/flags';
 import { PerfPanel } from './perf/perf-panel';
 import { ANIMALS } from './rendering/animals';
 import { GameCanvas } from './rendering/game-canvas';
-import { COLUMN_BOTTOM, COLUMN_TOP, STRESS_DOT } from './rendering/meadow';
+import { COLUMN_BOTTOM, COLUMN_TOP, ENVIRONMENTS, STRESS_DOT } from './rendering/environment';
 import { COLUMN_SPRITES } from './rendering/write-sprites';
 import { useGameLoop } from './use-game-loop';
 
@@ -27,7 +27,8 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
     ...Array.from({ length: COLUMN_SPRITES }, (_, i) => (i % 2 === 0 ? COLUMN_TOP : COLUMN_BOTTOM)),
     ...Array.from({ length: stress ? STRESS_SPRITE_COUNT : 0 }, () => STRESS_DOT),
   ]);
-  // Preview until the selection screen exists: each restart shows the next animal.
+  // Preview until the selection screen exists: each restart shows the next animal
+  // and the other environment.
   const [run, setRun] = useState(0);
   useEffect(() => {
     let phase = store.getSnapshot().phase;
@@ -38,12 +39,14 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
     });
   }, [store]);
   const animal = ANIMALS[run % ANIMALS.length];
+  const environment = ENVIRONMENTS[run % ENVIRONMENTS.length];
 
   const { world, stats, columns, bird, far, near } = useGameLoop({
     dispatch: store.dispatch,
     autopilot,
     stress,
     wingPivot: animal.pivot,
+    scenery: environment.placements,
   });
   const gesture = useFlapGesture(world);
 
@@ -52,6 +55,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
       <GestureDetector gesture={gesture}>
         <View style={styles.fill} collapsable={false}>
           <GameCanvas
+            environment={environment}
             columnSprites={columnSprites}
             columns={columns}
             birdSprites={animal.sprites}

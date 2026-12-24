@@ -3,7 +3,7 @@ import type { SkRSXform } from '@shopify/react-native-skia';
 import { BIRD, OBSTACLES } from '../config';
 import type { World } from '../simulation/types';
 import { ANIMAL_HALF_SIZE, ANIMAL_SCALE } from './animals';
-import { COLUMN_OVERHANG, COLUMN_SCALE } from './meadow';
+import { COLUMN_OVERHANG, COLUMN_SCALE } from './environment';
 import { wingAngle } from './wing';
 
 /** Obstacle slot i owns transforms 2i (top column) and 2i + 1 (bottom column). */

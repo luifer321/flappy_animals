@@ -6,6 +6,9 @@ chose to skip the rest and start Milestone 4: runs 2 and 3, the stress run, touc
 latency, and the background and resume cycles. Those are **not passed**, only
 skipped. Simulator and development builds do not count.
 
+All results below were measured with the placeholder shapes. Performance with the
+final animals and environments has **not** been measured.
+
 ## Before you start
 
 - Free at least 8 GB of disk space on the Mac for the device build.
