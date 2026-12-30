@@ -192,7 +192,9 @@ export function createAdMobService(deps: AdMobServiceDeps): AdMobService {
     if (initialized && canRequestAds) preload();
   }
 
-  async function maybeShowInterstitial(): Promise<'shown' | 'skipped'> {
+  async function maybeShowInterstitial(
+    beforeShow?: () => Promise<boolean>
+  ): Promise<'shown' | 'skipped'> {
     if (destroyed) return 'skipped';
     if (showing) {
       return new Promise((resolve) => {
@@ -204,7 +206,12 @@ export function createAdMobService(deps: AdMobServiceDeps): AdMobService {
       });
     }
 
-    await initialize();
+    // A slow start must not hold the restart, so this game goes without an ad.
+    if (!initialized) {
+      void initialize();
+      return 'skipped';
+    }
+
     await persistChain;
     await ensureStorage();
 
@@ -226,9 +233,22 @@ export function createAdMobService(deps: AdMobServiceDeps): AdMobService {
     }
 
     showing = true;
+    if (beforeShow) {
+      const proceed = await beforeShow().catch(() => false);
+      if (!proceed || destroyed || !loaded || !ad.loaded) {
+        finishShow('skipped');
+        preload();
+        return 'skipped';
+      }
+    }
+
     loaded = false;
     const closed = new Promise<'shown' | 'skipped'>((resolve) => {
-      showWaiter = resolve;
+      const previous = showWaiter;
+      showWaiter = (result) => {
+        previous?.(result);
+        resolve(result);
+      };
     });
 
     try {

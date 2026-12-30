@@ -1,6 +1,3 @@
-/**
- * @jest-environment node
- */
 import { STAGES } from '../../config';
 import { isEmpty, openingIsSafe, proveCourse, safeForever, steadyLeg } from '../reachability';
 

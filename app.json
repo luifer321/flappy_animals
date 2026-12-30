@@ -8,9 +8,10 @@
     "scheme": "flappyanimals",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.luifeavila.flappyanimals"
+      "bundleIdentifier": "com.barekhe.flappyanimals"
     },
     "android": {
+      "package": "com.barekhe.flappyanimals",
       "adaptiveIcon": {
         "backgroundColor": "#8ECAE6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

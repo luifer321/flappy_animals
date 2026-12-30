@@ -6,9 +6,10 @@ import { WORLD } from '@/game/config';
 import type { GameStore, HudState } from '@/game/game-store';
 import { fitWorld } from '@/game/rendering/layout';
 
-function message({ phase, score }: HudState): string | null {
+function message({ phase, score, adBreak }: HudState): string | null {
   if (phase === 'ready') return 'Tap to jump';
   if (phase === 'paused') return 'Paused. Tap to resume';
+  if (phase === 'gameOver' && adBreak) return `Game over\nScore ${score}`;
   if (phase === 'gameOver') return `Game over\nScore ${score}\nTap to restart`;
   return null;
 }

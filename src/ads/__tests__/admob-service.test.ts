@@ -123,7 +123,7 @@ test('records completed games and persists the count', async () => {
   });
 });
 
-test('shows a loaded interstitial on an eligible restart and records the display time', async () => {
+test('shows a loaded interstitial after an eligible game and records the display time', async () => {
   const harness = createHarness({ completedGames: 4 });
   await loadAd(harness);
 
@@ -173,6 +173,54 @@ test('does not initialize or load ads when consent cannot request them', async (
   const harness = createHarness({ canRequestAds: false, completedGames: 4 });
   await harness.service.initialize();
   expect(harness.created()).toBe(0);
+  await expect(harness.service.maybeShowInterstitial()).resolves.toBe('skipped');
+});
+
+test('runs beforeShow only when an ad is due and loaded', async () => {
+  const beforeShow = jest.fn(async () => true);
+  const notDue = createHarness({ completedGames: 5 });
+  await loadAd(notDue);
+  await notDue.service.maybeShowInterstitial(beforeShow);
+  const notLoaded = createHarness({ completedGames: 4 });
+  await notLoaded.service.initialize();
+  await notLoaded.service.maybeShowInterstitial(beforeShow);
+  expect(beforeShow).not.toHaveBeenCalled();
+
+  const due = createHarness({ completedGames: 4 });
+  await loadAd(due);
+  const shown = due.service.maybeShowInterstitial(beforeShow);
+  await waitFor(() => due.ad.showCalls === 1);
+  expect(beforeShow).toHaveBeenCalledTimes(1);
+  due.ad.emit('closed');
+  await expect(shown).resolves.toBe('shown');
+});
+
+test('keeps the ad for later when beforeShow says not to show it', async () => {
+  const harness = createHarness({ completedGames: 4 });
+  await loadAd(harness);
+  await expect(harness.service.maybeShowInterstitial(async () => false)).resolves.toBe('skipped');
+  expect(harness.ad.showCalls).toBe(0);
+
+  const shown = harness.service.maybeShowInterstitial();
+  await waitFor(() => harness.ad.showCalls === 1);
+  harness.ad.emit('closed');
+  await expect(shown).resolves.toBe('shown');
+});
+
+test('skips the ad when it fails during the delay', async () => {
+  const harness = createHarness({ completedGames: 4 });
+  await loadAd(harness);
+  const result = harness.service.maybeShowInterstitial(async () => {
+    harness.ad.emit('error');
+    return true;
+  });
+  await expect(result).resolves.toBe('skipped');
+  expect(harness.ad.showCalls).toBe(0);
+  harness.service.destroy();
+});
+
+test('never waits for a slow start', async () => {
+  const harness = createHarness({ completedGames: 4 });
   await expect(harness.service.maybeShowInterstitial()).resolves.toBe('skipped');
 });
 

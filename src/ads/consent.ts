@@ -1,5 +1,3 @@
-import { Platform } from 'react-native';
-import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import {
   AdsConsent,
   AdsConsentDebugGeography,
@@ -8,46 +6,31 @@ import {
 
 import type { ConsentAdapter } from './types';
 
-function consentOptions(): AdsConsentInfoOptions | undefined {
-  if (!__DEV__) return undefined;
-  const debug = process.env.EXPO_PUBLIC_ADMOB_CONSENT_DEBUG;
-  if (debug === 'EEA') return { debugGeography: AdsConsentDebugGeography.EEA };
-  if (debug === 'US') return { debugGeography: AdsConsentDebugGeography.REGULATED_US_STATE };
-  if (debug === 'OTHER') return { debugGeography: AdsConsentDebugGeography.OTHER };
-  return undefined;
-}
-
-async function readCanRequestAds(): Promise<boolean> {
-  const info = await AdsConsent.getConsentInfo();
-  return info.canRequestAds;
-}
-
 /**
- * Gather UMP consent on every launch, then request ATT on iOS.
- * ATT denial does not block ads; it only limits personalized inventory.
+ * Every player is treated as under the age of consent, so UMP never shows a form.
+ * Ad requests carry their own child treatment; see `native-adapter.ts`.
  */
+function consentOptions(): AdsConsentInfoOptions {
+  const options: AdsConsentInfoOptions = { tagForUnderAgeOfConsent: true };
+  if (!__DEV__) return options;
+  const debug = process.env.EXPO_PUBLIC_ADMOB_CONSENT_DEBUG;
+  if (debug === 'EEA') options.debugGeography = AdsConsentDebugGeography.EEA;
+  if (debug === 'US') options.debugGeography = AdsConsentDebugGeography.REGULATED_US_STATE;
+  if (debug === 'OTHER') options.debugGeography = AdsConsentDebugGeography.OTHER;
+  return options;
+}
+
+/** Asks UMP on every launch whether ads may be requested. */
 export async function prepareAdsConsent(): Promise<boolean> {
-  let canRequestAds = false;
   try {
-    const info = await AdsConsent.gatherConsent(consentOptions());
-    canRequestAds = info.canRequestAds;
+    return (await AdsConsent.gatherConsent(consentOptions())).canRequestAds;
   } catch {
     try {
-      canRequestAds = await readCanRequestAds();
+      return (await AdsConsent.getConsentInfo()).canRequestAds;
     } catch {
-      canRequestAds = false;
+      return false;
     }
   }
-
-  if (Platform.OS === 'ios') {
-    try {
-      await requestTrackingPermissionsAsync();
-    } catch {
-      // Tracking permission is optional for serving ads.
-    }
-  }
-
-  return canRequestAds;
 }
 
 export const nativeConsentAdapter: ConsentAdapter = {

@@ -14,6 +14,7 @@
       }
     },
     "production": {
+      "environment": "production",
       "env": {
         "EXPO_PUBLIC_ADMOB_USE_PRODUCTION_IDS": "1"
       }

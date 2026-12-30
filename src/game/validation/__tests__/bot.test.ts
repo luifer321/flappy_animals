@@ -1,6 +1,3 @@
-/**
- * @jest-environment node
- */
 import { DIFFICULTY, STAGES } from '../../config';
 import { proveCourse, type SafeSet } from '../reachability';
 import { measure } from './bot';

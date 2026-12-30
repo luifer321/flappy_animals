@@ -1,9 +1,10 @@
 import mobileAds, {
   AdEventType,
+  AgeRestrictedTreatment,
   InterstitialAd,
+  MaxAdContentRating,
 } from 'react-native-google-mobile-ads';
 
-import { TAG_FOR_CHILD_DIRECTED_TREATMENT } from './ad-ids';
 import type { AdEventName, AdsAdapter, InterstitialHandle } from './types';
 
 const EVENT_MAP = {
@@ -33,16 +34,24 @@ function wrapInterstitial(ad: InterstitialAd): InterstitialHandle {
   };
 }
 
+/**
+ * The game is for all ages and never asks a player's age, so every request gets
+ * child treatment: no personalized ads, no advertising ID, and G-rated ads only.
+ * Loosening this needs an age screen first. See docs/admob.md.
+ */
 export const nativeAdsAdapter: AdsAdapter = {
   async setRequestConfiguration() {
     await mobileAds().setRequestConfiguration({
-      tagForChildDirectedTreatment: TAG_FOR_CHILD_DIRECTED_TREATMENT,
+      ageRestrictedTreatment: AgeRestrictedTreatment.CHILD,
+      maxAdContentRating: MaxAdContentRating.G,
     });
   },
   async initialize() {
     await mobileAds().initialize();
   },
   createInterstitial(adUnitId: string) {
-    return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId));
+    return wrapInterstitial(
+      InterstitialAd.createForAdRequest(adUnitId, { requestNonPersonalizedAdsOnly: true })
+    );
   },
 };

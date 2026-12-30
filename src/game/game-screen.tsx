@@ -2,8 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
+import { AdLinks } from '@/ui/ad-links';
+import { ChangeAnimalButton } from '@/ui/change-animal-button';
 import { Hud } from '@/ui/hud';
 
+import type { AnimalName } from './animal-choice';
 import { createGameStore } from './game-store';
 import { useFlapGesture } from './input/use-flap-gesture';
 import { PERF_BUILD, STAGE_PICKER, STRESS_SPRITE_COUNT } from './perf/flags';
@@ -18,20 +21,20 @@ import { useGameLoop } from './use-game-loop';
 import { useGameOverAds } from './use-game-over-ads';
 
 type Props = {
+  animalName: AnimalName;
   autopilot: boolean;
   stress: boolean;
   onToggleAutopilot: () => void;
   onToggleStress: () => void;
 };
 
-function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
+function Game({ animalName, autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   const [store] = useState(createGameStore);
   const [columnSprites] = useState(() => [
     ...Array.from({ length: COLUMN_SPRITES }, (_, i) => (i % 2 === 0 ? COLUMN_TOP : COLUMN_BOTTOM)),
     ...Array.from({ length: stress ? STRESS_SPRITE_COUNT : 0 }, () => STRESS_DOT),
   ]);
-  // Preview until the selection screen exists: each restart shows the next animal
-  // and the other environment.
+  // Each restart shows the other environment.
   const [run, setRun] = useState(0);
   useEffect(() => {
     let phase = store.getSnapshot().phase;
@@ -41,7 +44,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
       phase = next;
     });
   }, [store]);
-  const animal = ANIMALS[run % ANIMALS.length];
+  const animal = ANIMALS.find(({ name }) => name === animalName) ?? ANIMALS[0];
   const environment = ENVIRONMENTS[run % ENVIRONMENTS.length];
 
   const adsHandlerRef = useRef<(event: GameEvent) => void>(() => {});
@@ -62,6 +65,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   const onAdEvent = useGameOverAds({
     world,
     enabled: !PERF_BUILD && !autopilot,
+    onAdBreak: store.setAdBreak,
   });
   useEffect(() => {
     adsHandlerRef.current = onAdEvent;
@@ -85,6 +89,8 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
         </View>
       </GestureDetector>
       <Hud store={store} />
+      <ChangeAnimalButton store={store} />
+      <AdLinks store={store} />
       {STAGE_PICKER && <StagePicker world={world} />}
       {PERF_BUILD && (
         <PerfPanel
@@ -99,7 +105,7 @@ function Game({ autopilot, stress, onToggleAutopilot, onToggleStress }: Props) {
   );
 }
 
-export function GameScreen() {
+export function GameScreen({ animalName }: { animalName: AnimalName }) {
   const [autopilot, setAutopilot] = useState(false);
   const [stress, setStress] = useState(false);
 
@@ -107,6 +113,7 @@ export function GameScreen() {
     <Game
       // The sprite buffers have a fixed size, so changing it starts a new game.
       key={stress ? 'stress' : 'normal'}
+      animalName={animalName}
       autopilot={autopilot}
       stress={stress}
       onToggleAutopilot={() => setAutopilot((on) => !on)}

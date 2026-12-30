@@ -42,7 +42,7 @@ EXPO_PUBLIC_PERF=1 xcodebuild -workspace ios/flappyanimals.xcworkspace \
 xcrun devicectl device install app --device 00008110-001C31A23E84401E \
   ~/Library/Developer/Xcode/DerivedData/flappyanimals-*/Build/Products/Release-iphoneos/flappyanimals.app
 xcrun devicectl device process launch --device 00008110-001C31A23E84401E \
-  com.luifeavila.flappyanimals
+  com.barekhe.flappyanimals
 ```
 
 The phone's screen can be captured from the Mac:

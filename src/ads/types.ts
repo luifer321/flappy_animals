@@ -21,6 +21,9 @@ export type ConsentAdapter = {
 export type AdMobService = {
   initialize(): Promise<void>;
   recordCompletedGame(): Promise<void>;
-  maybeShowInterstitial(): Promise<'shown' | 'skipped'>;
+  /**
+   * `beforeShow` runs only when an ad is about to appear. Resolve false to skip it.
+   */
+  maybeShowInterstitial(beforeShow?: () => Promise<boolean>): Promise<'shown' | 'skipped'>;
   destroy(): void;
 };

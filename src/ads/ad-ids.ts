@@ -1,11 +1,5 @@
 import { Platform } from 'react-native';
 
-/**
- * General-audience default. Flip this in one place if the store rating later
- * requires child-directed treatment.
- */
-export const TAG_FOR_CHILD_DIRECTED_TREATMENT = false;
-
 /** Google sample interstitial units. Same values as `TestIds.INTERSTITIAL`. */
 const TEST_INTERSTITIAL_IDS = {
   ios: 'ca-app-pub-3940256099942544/4411468910',

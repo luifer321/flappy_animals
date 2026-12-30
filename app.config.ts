@@ -4,8 +4,23 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 const SAMPLE_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 const SAMPLE_IOS_APP_ID = 'ca-app-pub-3940256099942544~1458002511';
 
-const TRACKING_USAGE =
-  'This identifier will be used to deliver personalized ads to you.';
+/**
+ * The game is for all ages, so the advertising ID and interest topics must stay
+ * unavailable. The ads SDK's own manifest would otherwise add these permissions.
+ */
+const BLOCKED_AD_PERMISSIONS = [
+  'com.google.android.gms.permission.AD_ID',
+  'android.permission.ACCESS_ADSERVICES_AD_ID',
+  'android.permission.ACCESS_ADSERVICES_TOPICS',
+];
+
+/** Without these a store build would show no ads or miss a required link. */
+const REQUIRED_PRODUCTION_VALUES = [
+  'EXPO_PUBLIC_ADMOB_ANDROID_INTERSTITIAL_ID',
+  'EXPO_PUBLIC_ADMOB_IOS_INTERSTITIAL_ID',
+  'EXPO_PUBLIC_PRIVACY_POLICY_URL',
+  'EXPO_PUBLIC_SUPPORT_EMAIL',
+];
 
 /**
  * SKAdNetwork IDs published with react-native-google-mobile-ads Expo install docs.
@@ -81,20 +96,29 @@ function admobAppIds(): { androidAppId: string; iosAppId: string } {
       'Production AdMob App IDs are required. Set ADMOB_ANDROID_APP_ID and ADMOB_IOS_APP_ID.'
     );
   }
+  const missing = REQUIRED_PRODUCTION_VALUES.filter((name) => !process.env[name]);
+  if (missing.length > 0) {
+    throw new Error(`Production builds also need: ${missing.join(', ')}. See docs/admob.md.`);
+  }
   return { androidAppId, iosAppId };
 }
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const { androidAppId, iosAppId } = admobAppIds();
-  const plugins = (config.plugins ?? []).filter((plugin) => {
-    const name = pluginName(plugin);
-    return name !== 'react-native-google-mobile-ads' && name !== 'expo-tracking-transparency';
-  });
+  const plugins = (config.plugins ?? []).filter(
+    (plugin) => pluginName(plugin) !== 'react-native-google-mobile-ads'
+  );
 
   return {
     ...config,
     name: config.name ?? 'Flappy Animals',
     slug: config.slug ?? 'flappy_animals',
+    android: {
+      ...config.android,
+      blockedPermissions: [
+        ...new Set([...(config.android?.blockedPermissions ?? []), ...BLOCKED_AD_PERMISSIONS]),
+      ],
+    },
     plugins: [
       ...plugins,
       [
@@ -103,14 +127,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           androidAppId,
           iosAppId,
           delayAppMeasurementInit: true,
-          userTrackingUsageDescription: TRACKING_USAGE,
           skAdNetworkItems: SK_AD_NETWORK_ITEMS,
-        },
-      ],
-      [
-        'expo-tracking-transparency',
-        {
-          userTrackingPermission: TRACKING_USAGE,
         },
       ],
     ],

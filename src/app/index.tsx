@@ -1,5 +1,5 @@
-import { GameScreen } from '@/game/game-screen';
+import { AnimalSelectScreen } from '@/ui/animal-select-screen';
 
 export default function Index() {
-  return <GameScreen />;
+  return <AnimalSelectScreen />;
 }
