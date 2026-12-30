@@ -39,8 +39,6 @@ def pose(source, figure, centre, scale, rotate=0, recolor_below=None):
                 rotate=rotate, recolor_below=recolor_below)
 
 
-PENGUIN_LEAP = pose(BIRD_SHEET, 2, (225, 180), PENGUIN_SCALE)
-
 ANIMALS = [
     ('chick', {
         'ready': pose('art/raw/animal_chick_v1.png', None, (520, 540), MASTER_SCALE),
@@ -49,9 +47,8 @@ ANIMALS = [
     }),
     ('penguin', {
         'ready': pose('art/raw/animal_penguin_v1.png', None, (537, 540), MASTER_SCALE),
-        'leap': PENGUIN_LEAP,
-        # There is no falling art: the leap is tipped nose down instead.
-        'drop': {**PENGUIN_LEAP, 'rotate': 34},
+        'leap': pose(BIRD_SHEET, 2, (225, 180), PENGUIN_SCALE),
+        'drop': pose(BIRD_SHEET, 3, (195, 195), PENGUIN_SCALE, rotate=12),
     }),
     ('fox', {
         'ready': pose(FOX_SHEET, 0, (215, 172), FOX_SCALE, recolor_below=225),
