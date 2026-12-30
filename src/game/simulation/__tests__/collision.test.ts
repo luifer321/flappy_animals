@@ -2,12 +2,16 @@ import { BIRD, OBSTACLES } from '../../config';
 import { birdHitsObstacle, circleHitsRect } from '../collision';
 import type { Obstacle } from '../types';
 
+const GAP = 165;
+
 const obstacle = (x: number, gapTop = 200): Obstacle => ({
   active: true,
   passed: false,
   x,
   prevX: x,
   gapTop,
+  gapHeight: GAP,
+  column: 0,
 });
 
 const overBird = obstacle(BIRD.x - OBSTACLES.width / 2);
@@ -23,12 +27,12 @@ test('a corner uses the real circle, not its bounding box', () => {
 });
 
 test('the middle of the gap is safe', () => {
-  expect(birdHitsObstacle(200 + OBSTACLES.gapHeight / 2, overBird)).toBe(false);
+  expect(birdHitsObstacle(200 + GAP / 2, overBird)).toBe(false);
 });
 
 test('both columns are solid, including far above the screen', () => {
   expect(birdHitsObstacle(200, overBird)).toBe(true);
-  expect(birdHitsObstacle(200 + OBSTACLES.gapHeight, overBird)).toBe(true);
+  expect(birdHitsObstacle(200 + GAP, overBird)).toBe(true);
   expect(birdHitsObstacle(-500, overBird)).toBe(true);
 });
 

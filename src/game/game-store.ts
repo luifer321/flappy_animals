@@ -19,8 +19,8 @@ export function createGameStore() {
     },
     getSnapshot: () => state,
     dispatch(event: GameEvent) {
-      state =
-        event.type === 'phase' ? { ...state, phase: event.phase } : { ...state, score: event.score };
+      if (event.type === 'phase') state = { ...state, phase: event.phase };
+      else if (event.type === 'score') state = { ...state, score: event.score };
       listeners.forEach((listener) => listener());
     },
   };

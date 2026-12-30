@@ -112,7 +112,7 @@ export function useGameLoop({ dispatch, autopilot, stress, scenery }: Options) {
       // The scenery stands still once the run is over or paused.
       if (current.phase === 'ready' || current.phase === 'playing') {
         const seconds = Math.min(intervalMs / 1000, PHYSICS.maxFrameSeconds);
-        distance.set(distance.get() + seconds * OBSTACLES.scrollSpeed);
+        distance.set(distance.get() + seconds * current.speed);
       }
       if (stress) stressSeconds.set(stressSeconds.get() + intervalMs / 1000);
       draw(current);

@@ -46,7 +46,7 @@ export function writeSprites(
     }
     const x = obstacle.prevX + (obstacle.x - obstacle.prevX) * alpha - COLUMN_OVERHANG;
     top.set(COLUMN_SCALE, 0, x, obstacle.gapTop - OBSTACLES.spriteHeight);
-    bottom.set(COLUMN_SCALE, 0, x, obstacle.gapTop + OBSTACLES.gapHeight);
+    bottom.set(COLUMN_SCALE, 0, x, obstacle.gapTop + obstacle.gapHeight);
   }
 
   const y = world.prevBirdY + (world.birdY - world.prevBirdY) * alpha;

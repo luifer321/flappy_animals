@@ -32,7 +32,7 @@ export function birdHitsObstacle(birdY: number, obstacle: Obstacle): boolean {
       birdY,
       BIRD.hitRadius,
       left,
-      obstacle.gapTop + OBSTACLES.gapHeight + inset,
+      obstacle.gapTop + obstacle.gapHeight + inset,
       right,
       FAR
     )

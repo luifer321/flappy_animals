@@ -29,7 +29,7 @@ test('passing a column scores once', () => {
   const world = startedWorld();
   const obstacle = world.obstacles.find((o) => o.active)!;
   obstacle.x = BIRD.x - OBSTACLES.width + 0.5;
-  obstacle.gapTop = world.birdY - OBSTACLES.gapHeight / 2;
+  obstacle.gapTop = world.birdY - obstacle.gapHeight / 2;
   world.events.length = 0;
   runSteps(world, 4);
   expect(world.score).toBe(1);
@@ -48,6 +48,20 @@ test('a crash goes through dying before game over', () => {
   runSteps(world, 240);
   expect(world.phase).toBe('gameOver');
   expect(world.birdY).toBe(WORLD.groundY - BIRD.hitRadius);
+});
+
+test('a held Game Over tap asks to restart without leaving the Game Over screen', () => {
+  const world = startedWorld();
+  runSteps(world, 600);
+  expect(world.phase).toBe('gameOver');
+
+  world.restartHeld = true;
+  world.events.length = 0;
+  runSteps(world, Math.ceil(RESTART_DELAY_SECONDS / PHYSICS.stepSeconds));
+  queueFlap(world);
+  stepWorld(world);
+  expect(world.phase).toBe('gameOver');
+  expect(world.events).toEqual([{ type: 'restartRequested' }]);
 });
 
 test('restarting waits briefly, then resets without creating new objects', () => {

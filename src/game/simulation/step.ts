@@ -17,7 +17,12 @@ function applyGravity(world: World, dt: number): void {
 function handleTap(world: World): void {
   'worklet';
   if (world.phase === 'gameOver') {
-    if (world.phaseTime >= RESTART_DELAY_SECONDS && applyAction(world, 'restart')) {
+    if (world.phaseTime < RESTART_DELAY_SECONDS) return;
+    if (world.restartHeld) {
+      world.events.push({ type: 'restartRequested' });
+      return;
+    }
+    if (applyAction(world, 'restart')) {
       resetRun(world);
     }
     return;

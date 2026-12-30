@@ -1,0 +1,22 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_ADMOB_USE_PRODUCTION_IDS": "0"
+      }
+    },
+    "production": {
+      "env": {
+        "EXPO_PUBLIC_ADMOB_USE_PRODUCTION_IDS": "1"
+      }
+    }
+  }
+}
